@@ -10,141 +10,335 @@
         body {
             font-family: 'Arial', sans-serif;
             margin: 0;
-            padding: 0;
+            padding: 20px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            height: 100vh;
-            overflow: hidden;
-            background: #001f3f; /* Dark blue background */
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #001f3f, #003366);
             position: relative;
         }
 
-        h1, p {
-            color: #fff; /* White text */
-            text-align: center;
-            z-index: 1; /* Place text above stars */
+        .container {
+            max-width: 800px;
+            width: 90%;
+            z-index: 10;
         }
 
-        a {
-            color: #33adff; /* Light blue link */
+        .result-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            text-align: center;
+        }
+
+        h1 {
+            color: #fff;
+            text-align: center;
+            z-index: 1;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .url-info {
+            margin-bottom: 30px;
+        }
+
+        .url-info p {
+            color: #333;
+            font-weight: bold;
+            margin: 20px 0 10px 0;
+            text-align: left;
+        }
+
+        .url-display {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+            word-break: break-all;
+            text-align: left;
+        }
+
+        .original-url {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .short-url {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #e8f5e8;
+            border-color: #28a745;
+        }
+
+        .short-url a {
+            color: #28a745;
             text-decoration: none;
             font-weight: bold;
-            margin-left: 10px;
-            z-index: 1; /* Place link above stars */
+            font-size: 18px;
+            flex: 1;
         }
 
-        a:hover {
-            text-decoration: ;
+        .short-url a:hover {
+            text-decoration: underline;
+        }
+
+        .copy-button {
+            background-color: #28a745;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: all 0.3s;
+        }
+
+        .copy-button:hover {
+            background-color: #218838;
+            transform: scale(1.05);
+        }
+
+        .copy-message {
+            color: #28a745;
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        .actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .back-button {
+            background-color: #007bff;
+            color: #fff;
+        }
+
+        .back-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+        }
+
+        .stats-button {
+            background-color: #6f42c1;
+            color: #fff;
+        }
+
+        .stats-button:hover {
+            background-color: #5a359a;
+            transform: translateY(-2px);
+        }
+
+        .stats-display {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #007bff;
+        }
+
+        .stats-display h3 {
+            color: #333;
+            margin-bottom: 15px;
         }
 
         /* Stars animation */
         .stars {
             width: 2px;
             height: 2px;
-            background: #fff; /* White stars */
-            box-shadow: 0 0 5px #fff, 0 0 10px #fff; /* White glow effect */
+            background: #fff;
+            box-shadow: 0 0 5px #fff, 0 0 10px #fff;
             position: absolute;
-            animation: stars 5s linear infinite; /* Adjust speed as needed */
+            animation: stars 5s linear infinite;
         }
 
         @keyframes stars {
             from {
-                transform: translateY(0);
+                transform: translateY(100vh);
             }
             to {
-                transform: translateY(-100vh);
+                transform: translateY(-10px);
             }
         }
 
-        /* Generate 10 to 30 random stars with glowing tails */
-        @for $i from 1 through 50 {
-            .stars:nth-child(#{$i}) {
-                top: random(100vh);
-                left: random(100vw);
-                animation-delay: random(2s); /* Adjust delay for more randomness */
-                animation-duration: random(2s); /* Adjust duration for more randomness */
+        /* Create multiple stars */
+        .stars:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+        .stars:nth-child(2) { top: 50%; left: 20%; animation-delay: 1s; }
+        .stars:nth-child(3) { top: 30%; left: 80%; animation-delay: 2s; }
+        .stars:nth-child(4) { top: 70%; left: 90%; animation-delay: 3s; }
+        .stars:nth-child(5) { top: 10%; left: 70%; animation-delay: 4s; }
+
+        @media (max-width: 768px) {
+            .container {
+                width: 95%;
             }
-        }
-        .back-button {
-            background-color: #007bff;
-            color: #fff;
-            padding: 8px 10px;
-            border: none;
-            border-radius: 7px;
-            cursor: pointer;
-            text-decoration: none;
-            margin-top: 15px; /* Add margin to create a gap */
-            display: inline-block; /* Ensures the margin-top works as expected */
-        }
-
-        .back-button:hover {
-            background-color: #0056b3;
-        }
-
-
-        /* Copy button styles */
-        .copy-button {
-            background-color: #4CAF50;
-            color: white;
-            padding: 8px 10px;
-            border: none;
-            border-radius: 7px;
-            cursor: pointer;
-            text-decoration: none;
-            margin-top: 10px;
-            margin-left: 13px;
-            display: inline-block;
-        }
-
-        .copy-button:hover {
-            background-color: #45a049;
-        }
-
-        .copy-status {
-            color: #4CAF50;
-            font-weight: bold;
-            margin-top: 5px;
-            display: none;
+            
+            .result-card {
+                padding: 20px;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
         }
     </style>
 </head>
 
 <body>
     <div class="stars"></div>
-    <h1>URL Shortener Result😍</h1>
-    <p>Your short URL is: <a href="{{ short_url }}" id="shortUrl">{{ short_url }}</a>
-        <button class="copy-button" onclick="copyToClipboard()"><i class="fa-regular fa-copy"></i></button>
-        <span class="copy-message" id="copyMessage"></span>
-    </p>
-    <a href="/" class="back-button">Back to Home</a>
+    <div class="container">
+        <h1>URL Shortener Result 😍</h1>
+        
+        <div class="result-card">
+            <div class="url-info">
+                <p><strong>Original URL:</strong></p>
+                <div class="url-display original-url">{{ long_url }}</div>
+                
+                <p><strong>Short URL:</strong></p>
+                <div class="url-display short-url">
+                    <a href="{{ short_url }}" id="shortUrl" target="_blank">{{ short_url }}</a>
+                    <button class="copy-button" onclick="copyToClipboard()" title="Copy to clipboard">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+                
+                <div class="copy-message" id="copyMessage"></div>
+            </div>
+            
+            <div class="actions">
+                <a href="/" class="btn back-button">
+                    <i class="fa fa-home"></i> Create Another
+                </a>
+                <button class="btn stats-button" onclick="getStats()">
+                    <i class="fa fa-chart-bar"></i> View Stats
+                </button>
+            </div>
+            
+            <div class="stats-display" id="statsDisplay" style="display: none;">
+                <h3>URL Statistics</h3>
+                <div id="statsContent"></div>
+            </div>
+        </div>
+    </div>
 
     <script>
         function copyToClipboard() {
-            /* Get the text from the URL */
-            var shortUrl = document.getElementById("shortUrl");
-            var textToCopy = shortUrl.href;
+            const shortUrl = document.getElementById("shortUrl");
+            const textToCopy = shortUrl.href;
 
-            /* Create a temporary input element to copy the text */
-            var tempInput = document.createElement("input");
-            tempInput.value = textToCopy;
-            document.body.appendChild(tempInput);
-
-            /* Select and copy the text */
-            tempInput.select();
-            document.execCommand("copy");
-
-            /* Remove the temporary input element */
-            document.body.removeChild(tempInput);
-
-            /* Show "Copied!" message */
-            var copyMessage = document.getElementById("copyMessage");
-            copyMessage.innerHTML = "Copied!";
-            setTimeout(function () {
-                copyMessage.innerHTML = ""; // Clear the message after a few seconds
-            }, 2000);
+            // Modern clipboard API
+            if (navigator.clipboard && window.isSecureContext) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    showCopyMessage("Copied to clipboard! ✅");
+                }).catch(() => {
+                    fallbackCopyToClipboard(textToCopy);
+                });
+            } else {
+                fallbackCopyToClipboard(textToCopy);
+            }
         }
+
+        function fallbackCopyToClipboard(text) {
+            const tempInput = document.createElement("input");
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            
+            try {
+                document.execCommand("copy");
+                showCopyMessage("Copied to clipboard! ✅");
+            } catch (err) {
+                showCopyMessage("Copy failed. Please copy manually.");
+            }
+            
+            document.body.removeChild(tempInput);
+        }
+
+        function showCopyMessage(message) {
+            const copyMessage = document.getElementById("copyMessage");
+            copyMessage.innerHTML = message;
+            copyMessage.style.display = "block";
+            
+            setTimeout(() => {
+                copyMessage.style.display = "none";
+            }, 3000);
+        }
+
+        function getStats() {
+            const shortUrl = document.getElementById("shortUrl").href;
+            const shortCode = shortUrl.split('/').pop();
+            const statsDisplay = document.getElementById("statsDisplay");
+            const statsContent = document.getElementById("statsContent");
+
+            // Show loading
+            statsContent.innerHTML = "Loading statistics...";
+            statsDisplay.style.display = "block";
+
+            // Fetch stats from API
+            fetch(`/api/stats/${shortCode}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        statsContent.innerHTML = `<p style="color: red;">Error: ${data.error}</p>`;
+                    } else {
+                        const createdDate = new Date(data.created_at).toLocaleString();
+                        statsContent.innerHTML = `
+                            <div style="text-align: left;">
+                                <p><strong>Short Code:</strong> ${data.short_url}</p>
+                                <p><strong>Original URL:</strong> ${data.long_url}</p>
+                                <p><strong>Created:</strong> ${createdDate}</p>
+                                <p><strong>Total Clicks:</strong> ${data.click_count}</p>
+                            </div>
+                        `;
+                    }
+                })
+                .catch(error => {
+                    statsContent.innerHTML = `<p style="color: red;">Error loading statistics: ${error.message}</p>`;
+                });
+        }
+
+        // Create additional stars for animation
+        function createStars() {
+            for (let i = 0; i < 20; i++) {
+                const star = document.createElement('div');
+                star.className = 'stars';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 5 + 's';
+                document.body.appendChild(star);
+            }
+        }
+
+        // Initialize stars when page loads
+        document.addEventListener('DOMContentLoaded', createStars);
     </script>
 </body>
 
